@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder - Find Recipes by Ingredients</title>
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Kisna - Recipe Finder Styles */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        /* Hero Header Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-radius: 0 0 30px 30px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        /* Search Container */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 18px 25px;
+            font-size: 1.1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            background: #f8fafc;
+        }
+        
+        .search-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            background: white;
+        }
+        
+        .search-button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .search-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-50%) scale(1.05);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .search-info {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+        
+        /* Recipe Grid */
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        /* Recipe Card */
+        .recipe-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .recipe-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid #2563eb;
+        }
+        
+        .recipe-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .recipe-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .recipe-ingredients {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: #475569;
+            margin-top: auto;
+        }
+        
+        .recipe-ingredients strong {
+            color: #2563eb;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .view-recipe-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .view-recipe-btn:hover {
+            background: #1d4ed8;
+            transform: scale(1.05);
+        }
+        
+        /* No Results Message */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+        
+        .no-results-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 700px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .close-btn {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: black;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .search-input {
+                font-size: 1rem;
+                padding: 15px 20px;
+            }
+            
+            .search-button {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .recipe-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .container {
+                padding: 20px 15px;
+            }
+
+            .modal-content {
+                width: 90%;
+                margin: 10% auto;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #2563eb;
+            font-size: 1.1rem;
+        }
+        
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Header Section -->
+    <div class="hero">
+        <h1>Recipe Finder</h1>
+        <p>Enter ingredients to discover delicious recipes</p>
+        
+        <!-- Search Container -->
+        <div class="search-container">
+            <input 
+                type="text" 
+                id="ingredientInput" 
+                class="search-input" 
+                placeholder="Enter ingredients (e.g., tomato, cheese, basil)"
+                onkeypress="if(event.key === 'Enter') searchRecipes()"
+            >
+            <button class="search-button" onclick="searchRecipes()">
+                Search Recipes
+            </button>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="search-info">
+            💡 <strong>Tip:</strong> Enter ingredients separated by commas to find recipes that use them all
+        </div>
+        
+        <!-- Recipe Results -->
+        <div id="recipeResults" class="recipe-grid">
+            <!-- Recipes will be displayed here -->
+        </div>
+    </div>
+
+    <!-- Recipe Modal -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalBody">
+                <!-- Recipe details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Kisna - Recipe Search Application
+        
+        const apiKey = "8ca42943a4994fb79d439773fb9066fe";
+
+        /**
+         * Searches for recipes based on user-provided ingredients by calling the Spoonacular API.
+         * It handles the entire process from fetching data to displaying results or errors.
+         */
+        async function searchRecipes() {
+            const ingredientInput = document.getElementById('ingredientInput');
+            const recipeResults = document.getElementById('recipeResults');
+            const query = ingredientInput.value.trim();
+
+            if (!query) {
+                recipeResults.innerHTML = '<div class="no-results">Please enter some ingredients to start.</div>';
+                return;
+            }
+
+            // Show loading state
+            recipeResults.innerHTML = '<div class="loading">Searching for recipes...</div>';
+
+            // Construct the API URL
+            const apiUrl = `https://api.spoonacular.com/recipes/findByIngredients?ingredients=${query}&number=12&apiKey=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) {
+                    throw new Error(`API request failed with status ${response.status}`);
+                }
+                
+                const recipes = await response.json();
+                displayRecipes(recipes);
+
+            } catch (error) {
+                console.error("Error fetching recipes:", error);
+                recipeResults.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">⚠️</div>
+                        <strong>Oops! Something went wrong.</strong>
+                        <p>We couldn't fetch recipes at the moment. Please check your connection or try again later.</p>
+                    </div>
+                `;
+            }
+        }
+
+        /**
+         * Displays the fetched recipes in the recipe grid.
+         * If no recipes are found, it shows a "no results" message.
+         * @param {Array} recipes - An array of recipe objects from the Spoonacular API.
+         */
+        function displayRecipes(recipes) {
+            const recipeResults = document.getElementById('recipeResults');
+            recipeResults.innerHTML = ''; // Clear previous results
+
+            if (recipes.length === 0) {
+                recipeResults.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">😕</div>
+                        <strong>No recipes found.</strong>
+                        <p>Try using different or more general ingredients.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            recipes.forEach(recipe => {
+                const recipeCard = `
+                    <div class="recipe-card">
+                        <img src="${recipe.image}" alt="${recipe.title}" class="recipe-image">
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">${recipe.title}</h3>
+                            <div class="recipe-ingredients">
+                                <strong>Ingredients you have:</strong>
+                                ${recipe.usedIngredients.map(ing => ing.name).join(', ')}
+                            </div>
+                            <div class="recipe-ingredients" style="margin-top: 10px;">
+                                <strong>Missing ingredients:</strong>
+                                ${recipe.missedIngredients.map(ing => ing.name).join(', ')}
+                            </div>
+                            <button class="view-recipe-btn" onclick="getRecipeDetails(${recipe.id})">View Recipe</button>
+                        </div>
+                    </div>
+                `;
+                recipeResults.innerHTML += recipeCard;
+            });
+        }
+
+        /**
+         * Fetches detailed information for a specific recipe, including instructions.
+         * @param {number} recipeId - The ID of the recipe to fetch.
+         */
+        async function getRecipeDetails(recipeId) {
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = '<div class="loading">Fetching recipe details...</div>';
+            openModal();
+
+            const apiUrl = `https://api.spoonacular.com/recipes/${recipeId}/information?apiKey=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) {
+                    throw new Error(`API request failed with status ${response.status}`);
+                }
+                
+                const recipeDetails = await response.json();
+                displayRecipeDetails(recipeDetails);
+
+            } catch (error) {
+                console.error("Error fetching recipe details:", error);
+                modalBody.innerHTML = `
+                    <div class="no-results">
+                        <strong>Error:</strong> Could not load recipe details.
+                    </div>
+                `;
+            }
+        }
+
+        /**
+         * Displays the full recipe details in the modal.
+         * @param {object} recipe - The detailed recipe object from the Spoonacular API.
+         */
+        function displayRecipeDetails(recipe) {
+            const modalBody = document.getElementById('modalBody');
+            
+            const ingredientsList = recipe.extendedIngredients.map(ing => `<li>${ing.original}</li>`).join('');
+            
+            modalBody.innerHTML = `
+                <h2>${recipe.title}</h2>
+                <img src="${recipe.image}" alt="${recipe.title}" style="width:100%; max-width:400px; border-radius:10px; margin: 20px 0;">
+                
+                <h3>Ingredients</h3>
+                <ul>${ingredientsList}</ul>
+                
+                <h3>Instructions</h3>
+                <div>${recipe.instructions}</div>
+            `;
+        }
+
+        /**
+         * Opens the recipe modal.
+         */
+        function openModal() {
+            document.getElementById('recipeModal').style.display = 'block';
+        }
+
+        /**
+         * Closes the recipe modal.
+         */
+        function closeModal() {
+            document.getElementById('recipeModal').style.display = 'none';
+        }
+
+        // Close modal if user clicks outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('recipeModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

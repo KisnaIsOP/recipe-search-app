@@ -1,0 +1,62 @@
+[
+    {
+        "name": "Classic Margherita Pizza",
+        "ingredients": ["tomato", "mozzarella", "basil", "flour", "olive oil", "yeast"],
+        "description": "Traditional Italian pizza with fresh tomatoes, mozzarella cheese, and aromatic basil leaves on a crispy crust.",
+        "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop"
+    },
+    {
+        "name": "Chicken Tikka Masala",
+        "ingredients": ["chicken", "tomato", "cream", "onion", "garlic", "ginger", "spices"],
+        "description": "Creamy and aromatic Indian curry with tender chicken pieces in a rich tomato-based sauce.",
+        "image": "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400&h=300&fit=crop"
+    },
+    {
+        "name": "Caesar Salad",
+        "ingredients": ["romaine lettuce", "parmesan", "croutons", "olive oil", "lemon", "garlic", "anchovy"],
+        "description": "Classic Caesar salad with crispy romaine lettuce, parmesan cheese, and homemade croutons.",
+        "image": "https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400&h=300&fit=crop"
+    },
+    {
+        "name": "Chocolate Chip Cookies",
+        "ingredients": ["flour", "butter", "sugar", "eggs", "chocolate chips", "vanilla"],
+        "description": "Soft and chewy homemade chocolate chip cookies that melt in your mouth.",
+        "image": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&h=300&fit=crop"
+    },
+    {
+        "name": "Vegetable Stir Fry",
+        "ingredients": ["broccoli", "carrot", "bell pepper", "soy sauce", "garlic", "ginger", "sesame oil"],
+        "description": "Quick and healthy vegetable stir fry with colorful vegetables in a savory Asian sauce.",
+        "image": "https://images.unsplash.com/photo-1543826173-70651703c5a4?w=400&h=300&fit=crop"
+    },
+    {
+        "name": "Spaghetti Carbonara",
+        "ingredients": ["spaghetti", "eggs", "bacon", "parmesan", "black pepper", "garlic"],
+        "description": "Authentic Italian pasta dish with creamy egg sauce, crispy bacon, and fresh parmesan cheese.",
+        "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=300&fit=crop"
+    },
+    {
+        "name": "Greek Moussaka",
+        "ingredients": ["eggplant", "ground beef", "tomato", "onion", "garlic", "cinnamon", "potato"],
+        "description": "Traditional Greek layered casserole with eggplant, spiced ground meat, and creamy béchamel sauce.",
+        "image": "https://images.unsplash.com/photo-1585937421612-d70c00835633?w=400&h=300&fit=crop"
+    },
+    {
+        "name": "Thai Green Curry",
+        "ingredients": ["coconut milk", "green curry paste", "chicken", "eggplant", "basil", "fish sauce", "lime"],
+        "description": "Aromatic Thai green curry with tender chicken and vegetables in creamy coconut milk.",
+        "image": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=400&h=300&fit=crop"
+    },
+    {
+        "name": "French Onion Soup",
+        "ingredients": ["onion", "beef broth", "white wine", "butter", "thyme", "bay leaf", "cheese"],
+        "description": "Classic French onion soup with caramelized onions, rich broth, and melted cheese on top.",
+        "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=300&fit=crop"
+    },
+    {
+        "name": "Beef Tacos",
+        "ingredients": ["ground beef", "taco shells", "lettuce", "tomato", "cheese", "onion", "cumin"],
+        "description": "Delicious Mexican-style beef tacos with seasoned ground beef and fresh toppings.",
+        "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&h=300&fit=crop"
+    }
+]
